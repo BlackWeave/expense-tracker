@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "user": "user1",
+    "amount": 15.99,
+    "description": "Coffee for team",
+    "reimbursed": "yes",
+    "timestamp": "2026-03-26T20:26:57.341810"
+  },
+  {
+    "id": 2,
+    "user": "user2",
+    "amount": 45.0,
+    "description": "Office supplies",
+    "reimbursed": "yes",
+    "timestamp": "2026-03-26T20:27:07.735994"
+  },
+  {
+    "id": 3,
+    "user": "user1",
+    "amount": 1000.0,
+    "description": "Openrouter API keys",
+    "reimbursed": "yes",
+    "timestamp": "2026-03-26T20:35:10.456234"
+  }
+]

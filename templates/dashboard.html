@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Expense Tracker{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>All Expenses</h2>
+    <a href="{{ url_for('add_expense') }}" class="btn btn-success">Add New Expense</a>
+</div>
+
+{% if expenses %}
+    {% for expense in expenses %}
+    <div class="card expense-card {% if expense.reimbursed == 'yes' %}yes-reimbursed{% else %}no-reimbursed{% endif %}">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <h5 class="card-title">Description: {{ expense.description }}</h5>
+                    <p class="card-text amount-positive">Amount: ${{ "%.2f"|format(expense.amount) }}</p>
+                    <p class="card-text">
+                        <small class="text-muted">
+                            Added by: <strong>{{ expense.user }}</strong><br>
+                            Reimbursed: 
+                            {% if expense.reimbursed == 'yes' %}
+                                <span class="badge bg-success">Yes</span>
+                            {% else %}
+                                <span class="badge bg-danger">No</span>
+                            {% endif %}
+                        </small>
+                    </p>
+                </div>
+                <div>
+                    <p class="timestamp">{{ expense.timestamp.strftime('%Y-%m-%d %H:%M') }}</p>
+                    {% if expense.user == session.user %}
+                    <a href="{{ url_for('update_expense', expense_id=expense.id) }}" class="btn btn-outline-primary btn-sm">Update</a>
+                    {% else %}
+                    <span class="text-muted">(Not editable)</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+{% else %}
+    <div class="alert alert-info">
+        No expenses found. <a href="{{ url_for('add_expense') }}" class="alert-link">Add your first expense</a>.
+    </div>
+{% endif %}
+{% endblock %}
